@@ -52,6 +52,10 @@ import { getApplyLink } from "@/lib/apply-data";
 import { safeUrl } from "@/lib/safe-url";
 import { ApplicationStatusCheck } from "@/components/application-status-check";
 
+// The ECTI Credits section is hidden for now (meeting 2026-12-15). Its CMS entry
+// (membership-credit) is kept, so setting this back to true restores the section.
+const SHOW_CREDITS = false;
+
 interface PageProps {
   params: Promise<{ locale: string }>;
 }
@@ -113,7 +117,7 @@ export default async function MembershipPage({ params }: PageProps) {
     fetchQuestions(locale),
     getApplyLink(locale),
     fetchMembershipPayment(locale),
-    fetchMembershipCredit(locale),
+    SHOW_CREDITS ? fetchMembershipCredit(locale) : null,
     fetchMembershipDocuments(locale),
   ]);
 
@@ -288,7 +292,7 @@ export default async function MembershipPage({ params }: PageProps) {
           </Card>
         </section>
 
-        {credit && (
+        {SHOW_CREDITS && credit && (
           <>
             <Separator className="mb-20" />
 
